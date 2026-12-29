@@ -92,7 +92,9 @@ class ConnectionsScreen extends ConsumerWidget {
     // The search field has its own row, so the title stays where it is.
     final searchHeight = isSearchVisible ? 52.0 : 0.0;
     return SliverAppBar(
-      floating: true,
+      // A floating and pinned bar with a bottom row drops its toolbar row and
+      // fades the title and the buttons out in a scrolled list.
+      floating: !isSearchVisible,
       pinned: true,
       expandedHeight: 100 + searchHeight,
       backgroundColor: colorScheme.surface.withValues(alpha: 0.95),
